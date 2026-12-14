@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset 66</title>
+<meta name="theme-color" content="#1f3bff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reset 66">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1018);--card:light-dark(#f3f4f8,#181b26);--ink:light-dark(#111318,#eef0f6);--mut:light-dark(#5b6170,#9aa1b2);--blue:#1f3bff;--blue2:light-dark(#dfe4ff,#232c6b);--lime:#d4ff3a;--line:light-dark(#e2e4ea,#2a2e3c);--bad:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:22px;font-weight:800}
+main{max-width:720px;margin:0 auto;padding:0 16px 48px}
+section{margin-top:28px}
+.card{background:var(--card);border-radius:16px;padding:16px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.mut{color:var(--mut);font-size:14px}
+.pri{background:var(--blue);color:#fff}.sec{background:var(--blue2);color:var(--ink)}.ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 16px 24px}
+header .in{max-width:720px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:18px}
+.day{font-size:48px;font-weight:800;line-height:1.05;margin-top:14px}
+.day small{font-size:20px;font-weight:500;opacity:.8}
+.lvl{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:700}
+.bar{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .4s}
+.quote{margin-top:18px;font-size:17px;max-width:60ch}
+.quote span{display:block;font-size:14px;opacity:.75;margin-top:4px}
+#note{display:none;margin-top:14px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px;font-size:14px}
+</style>
+<header><div class="in">
+  <div class="top"><div class="brand">Reset 66</div><div id="dates" class="mut" style="color:#fff;opacity:.8"></div></div>
+  <div class="day" id="dayNum">Loading…</div>
+  <div class="lvl"><span id="lvlTxt">Level 1</span><div class="bar"><i id="xpBar" style="width:0"></i></div><span id="xpTxt">0 XP</span></div>
+  <p class="quote" id="quote"></p>
+  <div id="note"></div>
+</div></header>
+
+<main>
+
+<style>
+.tasks{display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:12px 14px}
+.task .tx{flex:1}
+.task b{display:block;font-size:17px}
+.tick{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;background:var(--bg);border:2px solid var(--line);color:transparent;font-size:22px;flex:none}
+.tick.on{background:var(--lime);border-color:var(--lime);color:#111}
+.food{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:15px;min-height:44px}
+.chip.on{background:var(--lime);border-color:var(--lime);color:#111;font-weight:700}
+</style>
+<section>
+  <h2>Today</h2>
+  <p class="mut" id="todaySub"></p>
+  <div class="tasks" id="tasks"></div>
+</section>
+
+<style>
+.focus{background:var(--ink);color:var(--bg);border-radius:16px;padding:18px}
+.fnum{font-size:56px;font-weight:800;line-height:1}
+.frow{display:flex;gap:24px;align-items:end;flex-wrap:wrap}
+.strat{margin-top:16px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-top:14px}
+.strat b{color:var(--lime)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.focus .ghost{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.lime{background:var(--lime);color:#111}
+#urges{margin-top:14px;font-size:14px;opacity:.85}
+</style>
+<section>
+  <h2>Focus</h2>
+  <p class="mut">Your clean-days counter. Urges peak and pass.</p>
+  <div class="focus">
+    <div class="frow">
+      <div><div class="fnum" id="clean">0</div><div>clean days</div></div>
+      <div><div style="font-size:28px;font-weight:800" id="best">0</div><div>best streak</div></div>
+    </div>
+    <div class="strat" id="strat"></div>
+    <div class="btns">
+      <button class="lime" id="rideBtn">Ride it out (2 min)</button>
+      <button class="ghost" id="urgeBtn">Log an urge</button>
+      <button class="ghost" id="slipBtn">I slipped</button>
+    </div>
+    <div id="urges"></div>
+  </div>
+</section>
+
+<style>
+#jText{min-height:150px;resize:vertical;margin-top:10px}
+.jrow{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+</style>
+<section>
+  <h2>Journal</h2>
+  <div class="card" style="margin-top:10px">
+    <div id="jPrompt" style="font-weight:700;font-size:17px"></div>
+    <textarea id="jText" placeholder="Write a few lines…" aria-label="Journal entry"></textarea>
+    <div class="jrow mut"><span id="jCount">0 words</span><span id="jGoal"></span></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;margin-top:12px}
+.cell{aspect-ratio:1;border-radius:6px;background:var(--line);display:grid;place-items:center;font-size:11px;color:var(--mut)}
+.cell.l1{background:color-mix(in srgb,var(--blue) 30%,var(--card))}.cell.l2{background:color-mix(in srgb,var(--blue) 60%,var(--card));color:#fff}.cell.l3{background:var(--blue);color:#fff}
+.cell.now{outline:2px solid var(--lime);outline-offset:1px}
+.cell.fut{background:transparent;border:1px dashed var(--line)}
+.goals{display:grid;gap:12px;margin-top:16px}
+.goal .gt{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.gbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.gbar i{display:block;height:100%;background:var(--blue)}
+.streaks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.streaks div{background:var(--card);border-radius:12px;padding:10px}
+.streaks b{font-size:24px;display:block}
+</style>
+<section>
+  <h2>Progress</h2>
+  <div class="grid" id="grid"></div>
+  <div class="streaks" id="streaks"></div>
+  <h3 style="margin-top:22px;font-size:18px">Day 66 targets</h3>
+  <div class="goals" id="goals"></div>
+</section>
+
+<style>
+details{margin-top:28px;background:var(--card);border-radius:14px;padding:14px}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+.set{display:grid;gap:12px;margin-top:12px}
+label{font-weight:600;font-size:15px}
+</style>
+<details>
+  <summary>Settings and backup</summary>
+  <div class="set">
+    <label>Start date <input type="date" id="sDate"></label>
+    <label>Fitness level
+      <select id="sBase"><option value="easy">Getting back into it</option><option value="mid">Moderate</option><option value="strong">Fit</option></select>
+    </label>
+    <button class="sec" id="sSave">Save settings</button>
+    <p class="mut" id="storeMode"></p>
+    <label>Backup (copy this text somewhere safe)<textarea id="bak" rows="4" readonly></textarea></label>
+    <div class="btns" style="margin-top:0"><button class="pri" id="dlBak">Save backup file</button><button class="sec" id="copyBak">Copy backup</button></div>
+    <p class="mut" id="bakInfo"></p>
+    <label>Restore from backup<textarea id="rest" rows="3" placeholder="Paste a backup here"></textarea></label>
+    <label>Or restore from a backup file<input type="file" id="restFile" accept=".json,application/json"></label>
+    <button class="ghost" id="restBtn">Restore</button>
+  </div>
+</details>
+
+</main>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.open{display:flex}
+.box{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+.box h3{font-size:22px;margin-bottom:8px}
+.ring{width:150px;height:150px;border-radius:50%;margin:16px auto;display:grid;place-items:center;font-size:34px;font-weight:800;background:conic-gradient(var(--blue) var(--p,0%),var(--line) 0)}
+.ring span{width:118px;height:118px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+#rStep{font-size:19px;font-weight:700;text-align:center;min-height:3em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+</style>
+<div class="modal" id="mSetup" role="dialog" aria-modal="true"><div class="box">
+  <h3>Start your 66 days</h3>
+  <p class="mut">Six areas: Fitness, Food, Journal, Focus, Sleep, Water. Tasks get a little harder each week.</p>
+  <div class="set">
+    <label>Start date <input type="date" id="uDate"></label>
+    <label>Fitness right now
+      <select id="uBase"><option value="easy">Getting back into it</option><option value="mid" selected>Moderate</option><option value="strong">Fit</option></select>
+    </label>
+    <button class="pri" id="uGo">Start day 1</button>
+  </div>
+</div></div>
+
+<div class="modal" id="mRide" role="dialog" aria-modal="true"><div class="box">
+  <h3>Ride it out</h3>
+  <div class="ring" id="ring"><span id="rTime">2:00</span></div>
+  <p id="rStep"></p>
+  <div class="btns" id="rEnd" style="display:none"><button class="pri" id="rYes">I rode it out (+15 XP)</button><button class="ghost" id="rNo">Close</button></div>
+  <div class="btns" id="rMid"><button class="ghost" id="rStop">Stop</button></div>
+</div></div>
+
+<div class="modal" id="mUrge" role="dialog" aria-modal="true"><div class="box">
+  <h3>Log an urge</h3>
+  <p class="mut">What set it off?</p>
+  <div class="chips" id="trigs"></div>
+  <label>What did you do instead?<input id="uInst" placeholder="Walk, shower, called someone…"></label>
+  <label style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="uRode" style="width:22px;height:22px" checked> I didn't act on it</label>
+  <div class="btns"><button class="pri" id="uSave">Save</button><button class="ghost" id="uCancel">Cancel</button></div>
+</div></div>
+
+<div class="modal" id="mSlip" role="dialog" aria-modal="true"><div class="box">
+  <h3>Reset the counter?</h3>
+  <p>A slip is data, not a verdict. Your best streak stays on screen. Log what triggered it so you can plan for next time.</p>
+  <div class="btns"><button class="pri" id="slipYes">Reset and log trigger</button><button class="ghost" id="slipNo">Cancel</button></div>
+</div></div>
+
+<div class="modal" id="mConfirm" role="dialog" aria-modal="true"><div class="box">
+  <h3>Replace your data?</h3>
+  <p>This overwrites everything with the pasted backup.</p>
+  <div class="btns"><button class="pri" id="cYes">Replace</button><button class="ghost" id="cNo">Cancel</button></div>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const nice=s=>parse(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+
+const QUOTES=[
+["No man is free who is not master of himself.","Epictetus"],
+["First say to yourself what you would be; and then do what you have to do.","Epictetus"],
+["We suffer more often in imagination than in reality.","Seneca"],
+["Difficulties strengthen the mind, as labour does the body.","Seneca"],
+["Waste no more time arguing about what a good man should be. Be one.","Marcus Aurelius"],
+["The impediment to action advances action. What stands in the way becomes the way.","Marcus Aurelius"],
+["How long are you going to wait before you demand the best for yourself?","Epictetus"],
+["It is not that we have a short time to live, but that we waste a lot of it.","Seneca"],
+["Confine yourself to the present.","Marcus Aurelius"],
+["You don't need motivation. You need the next small step.","Reset 66"],
+["Urges peak and pass. Wait it out.","Reset 66"],
+["Miss a day, fine. Never miss two.","Reset 66"],
+["Small reps, every day. That's the whole trick.","Reset 66"],
+["Today is the only day you can actually do anything with.","Reset 66"]
+];
+const PROMPTS=["What went well today, and why?","What's one thing you're avoiding?","When did you feel most like yourself today?","What drained you today? What topped you up?","What would make tomorrow 1% better?","What are you grateful for right now?","What triggered you today, and how did you respond?","What did you learn this week?","Describe the person you're becoming in 66 days.","What's worrying you? Write it out, then one thing you can do.","Who did you help or connect with today?","What habit felt easiest today? Hardest?","What would you tell a mate in your position?","What are you proud of today, however small?"];
+const FIT={easy:["15 min walk","20 min walk","20 min brisk walk","25 min walk, 5 min jog","30 min walk and jog","20 min jog or gym","25 min jog or gym","30 min jog or gym","30 min session + stretch","35 min session"],
+mid:["20 min brisk walk","25 min walk or easy jog","20 min run or gym","25 min run or gym","30 min run or gym","30 min session + 10 min core","35 min session","40 min session","40 min session + mobility","45 min session"],
+strong:["30 min run or gym","35 min session","40 min session","40 min session + core","45 min session","45 min session + mobility","50 min session","Long run or 60 min session","50 min session + core","60 min session"]};
+const SLEEP=["Screens off 30 min before bed","In bed by 11pm","Screens off 45 min before bed","Same wake-up time (±30 min)","Phone charges outside the bedroom","In bed by 10:45pm","7.5 hours in bed","7.5 hours in bed","No-screen wind-down routine","No-screen wind-down routine"];
+const WATER=["1.5 litres of water","1.75 litres of water","2 litres of water","2 litres of water","2 litres, no fizzy drinks","2 litres, no fizzy drinks","2 litres, no fizzy drinks","2 litres, no fizzy drinks","2 litres, no fizzy drinks","2 litres, no fizzy drinks"];
+const JW=[20,20,40,40,60,60,80,80,100,100];
+const FOOD=["5 fruit & veg","Wholegrain carbs","Proper protein","Treats kept small","Juice under 150ml"];
+const STRAT=[
+["Put up a barrier","On your iPhone: Settings > Screen Time > Content & Privacy Restrictions > App Store, Media, Web & Games > Web Content > Limit Adult Websites. Ask someone else to set the Screen Time passcode."],
+["Spot your triggers","Log every urge this week, even small ones. Note the time and how you felt."],
+["Ride it out","When an urge hits, press the 2-minute button. Notice it, name it, let it pass."],
+["Ask future you","Before acting: if I don't want this in 5 years, do I want it now?"],
+["Swap the routine","Plan what you'll do at your riskiest time (late night, alone, bored). Make it specific."],
+["Protect the night","Phone out of the bedroom. Charge it in another room."],
+["Get backup","Tell one person you trust, or look into a few CBT sessions. Therapy has the strongest evidence."],
+["Read your log","What's your top trigger now? Make one change around it."],
+["Keep the barriers up","Check your filters still work. Remove any new loopholes."],
+["Lock it in","Write down what's worked. That's your plan after day 66."]];
+const TRIGS=["Bored","Stressed","Lonely","Tired","Late night","Phone in bed","After a drink","Other"];
+const AREAS=[["fit","Fitness"],["food","Food"],["journal","Journal"],["focus","Focus"],["sleep","Sleep"],["water","Water"]];
+
+let S={profile:null,days:{}};
+let mode='loading',db=null,base='';
+const today=()=>ymd(new Date());
+
+function day(d){if(!S.days[d])S.days[d]={t:{},f:[false,false,false,false,false],j:'',u:[]};const o=S.days[d];o.t=o.t||{};o.f=o.f||[false,false,false,false,false];o.u=o.u||[];o.j=o.j||'';return o}
+const peek=d=>S.days[d]?day(d):null;
+const words=s=>(s||'').trim().split(/\s+/).filter(Boolean).length;
+function dayNum(d){return S.profile?diff(S.profile.start,d)+1:1}
+function wk(d){return Math.max(0,Math.min(9,Math.floor((dayNum(d)-1)/7)))}
+function done(d,k){const o=peek(d);if(!o)return false;if(k==='food')return o.f.filter(Boolean).length>=4;if(k==='journal')return words(o.j)>=JW[wk(d)];return !!o.t[k]}
+function doneCount(d){return AREAS.filter(([k])=>done(d,k)).length}
+function xpFor(d){const o=peek(d);if(!o)return 0;let x=0;for(const[k]of AREAS){if(k==='food')x+=o.f.filter(Boolean).length*4;else if(done(d,k))x+=20}x+=o.u.filter(u=>u.rode).length*15;return x}
+function totalXp(){return Object.keys(S.days).reduce((a,d)=>a+xpFor(d),0)}
+function anchors(){const p=S.profile;const sl=[...new Set(p.slips||[])].sort();return [addDays(p.start,-1),...sl]}
+function cleanNow(){const a=anchors();return Math.max(0,diff(a[a.length-1],today()))}
+function bestClean(){const a=anchors();let b=cleanNow();for(let i=0;i<a.length-1;i++)b=Math.max(b,diff(a[i],a[i+1])-1);return b}
+function areaStreak(k){let n=0,d=today();if(!done(d,k))d=addDays(d,-1);while(S.profile&&diff(S.profile.start,d)>=0&&done(d,k)){n++;d=addDays(d,-1)}return n}
+
+/* storage: this device only (localStorage). Back up regularly. */
+const KEY='r66:local';
+function note(t){const n=$('#note');n.textContent=t||'';n.style.display=t?'block':'none'}
+function lsGet(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));note('')}catch(e){note("Couldn't save on this device. Save a backup file now.")}}
+let started=false;
+function ready(){started=true;if(!S.profile)openSetup();else closeM('mSetup');renderAll()}
+function init(){
+ try{localStorage.setItem('r66:test','1');localStorage.removeItem('r66:test')}catch(e){note("This browser isn't letting the app save. Open it in Safari and add it to your Home Screen.");}
+ S=lsGet(KEY,{profile:null,days:{}});if(!S.days)S.days={};
+ $('#storeMode').textContent='Saved on this device only. Save a backup file every week or so.';
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(!standalone&&/iPhone|iPad/.test(navigator.userAgent))note('Tip: tap Share, then Add to Home Screen. It keeps your data safer and opens like an app.');
+ ready()}
+
+/* render */
+function renderHeader(){const d=today();
+ if(!S.profile){$('#dayNum').textContent='Day 1';return}
+ const n=dayNum(d);$('#dayNum').innerHTML=n>66?'Done! <small>day '+n+'</small>':'Day '+Math.max(1,n)+' <small>of 66</small>';
+ $('#dates').textContent='Started '+nice(S.profile.start)+' · ends '+nice(addDays(S.profile.start,65));
+ const xp=totalXp(),lv=1+Math.floor(xp/250),into=xp%250;
+ $('#lvlTxt').textContent='Level '+lv;$('#xpTxt').textContent=xp+' XP';$('#xpBar').style.width=(into/250*100)+'%';
+ const q=QUOTES[(Math.max(1,n)-1)%QUOTES.length];$('#quote').innerHTML='“'+esc(q[0])+'”<span>'+esc(q[1])+'</span>';
+}
+function renderToday(){const d=today(),w=wk(d),o=day(d),b=(S.profile&&S.profile.base)||'mid';
+ const c=doneCount(d);$('#todaySub').textContent=c+' of 6 done · week '+(w+1)+' tasks';
+ const t=(k,title,sub)=>`<div class="task"><div class="tx"><b>${title}</b><span class="mut">${esc(sub)}</span></div><button class="tick ${o.t[k]?'on':''}" data-k="${k}" aria-pressed="${!!o.t[k]}" aria-label="${title} done">✓</button></div>`;
+ const fc=o.f.filter(Boolean).length;
+ $('#tasks').innerHTML=t('fit','Fitness',FIT[b][w])+
+ `<div class="task" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:17px">Food</b><span class="mut">${fc}/5 · ${fc>=4?'done':'4 to complete'}</span></div><div class="food">${FOOD.map((f,i)=>`<button class="chip ${o.f[i]?'on':''}" data-f="${i}" aria-pressed="${!!o.f[i]}">${f}</button>`).join('')}</div><div class="mut" style="margin-top:8px">This week: <span id="foodWk"></span></div></div>`+
+ `<div class="task"><div class="tx"><b>Journal</b><span class="mut">Write ${JW[w]}+ words below</span></div><button class="tick ${done(d,'journal')?'on':''}" disabled aria-label="Journal done automatically">✓</button></div>`+
+ t('focus','Focus','Clean today')+t('sleep','Sleep',SLEEP[w])+t('water','Water',WATER[w]);
+ // weekly food score
+ if(S.profile){const n=dayNum(d),ws=addDays(S.profile.start,w*7);let got=0,days=0;for(let i=0;i<7;i++){const x=addDays(ws,i);if(diff(x,d)<0)break;days++;const p=peek(x);if(p)got+=p.f.filter(Boolean).length}$('#foodWk').textContent=Math.round(got/(days*5)*100)+'% of food ticks'}
+}
+function renderFocus(){if(!S.profile)return;const w=wk(today());
+ $('#clean').textContent=cleanNow();$('#best').textContent=bestClean();
+ const s=STRAT[w];$('#strat').innerHTML='<b>Week '+(w+1)+': '+esc(s[0])+'</b><div style="margin-top:4px">'+esc(s[1])+'</div>';
+ const all=[];for(const[d,o]of Object.entries(S.days))for(const u of(o.u||[]))all.push({...u,d});
+ all.sort((a,b)=>(a.d+a.time<b.d+b.time?1:-1));
+ if(!all.length){$('#urges').textContent='No urges logged yet. Logging them shows your patterns.';return}
+ const cnt={};all.forEach(u=>cnt[u.trig]=(cnt[u.trig]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ const rode=all.filter(u=>u.rode).length;
+ $('#urges').innerHTML='Top trigger: <b>'+esc(top[0])+'</b> ('+top[1]+') · '+rode+' of '+all.length+' urges ridden out';
+}
+function renderJournal(){const d=today(),w=wk(d),o=day(d);const n=Math.max(1,dayNum(d));
+ $('#jPrompt').textContent=PROMPTS[(n-1)%PROMPTS.length];
+ const ta=$('#jText');if(document.activeElement!==ta)ta.value=o.j;
+ const c=words(ta.value);$('#jCount').textContent=c+' words';$('#jGoal').textContent=c>=JW[w]?'Done ✓':'Goal: '+JW[w];
+}
+function renderProgress(){if(!S.profile)return;const t=today();let h='';
+ for(let i=0;i<66;i++){const d=addDays(S.profile.start,i),df=diff(d,t);
+  if(df<0){h+=`<div class="cell fut" aria-label="Day ${i+1}">${i+1}</div>`;continue}
+  const c=doneCount(d),l=c===0?'':c<=2?'l1':c<=4?'l2':'l3';h+=`<div class="cell ${l} ${df===0?'now':''}" title="Day ${i+1}: ${c}/6">${i+1}</div>`}
+ $('#grid').innerHTML=h;
+ $('#streaks').innerHTML=AREAS.map(([k,n])=>`<div><b>${areaStreak(k)}</b><span class="mut">${n} streak</span></div>`).join('');
+ const el=Math.min(66,Math.max(1,dayNum(t)));let act=0,tot=0,jd=0;
+ for(let i=0;i<el;i++){const d=addDays(S.profile.start,i),c=doneCount(d);if(c)act++;tot+=c;if(words((peek(d)||{}).j)>=20)jd++}
+ const wkRate=act/el*7,pct=Math.round(tot/(el*6)*100),best=bestClean();
+ const G=[["Use it 5+ days a week",wkRate.toFixed(1)+" days/week",Math.min(1,wkRate/5)],["70%+ of tasks done",pct+"%",Math.min(1,pct/70)],["30+ day clean streak","best "+best,Math.min(1,best/30)],["Journal 40+ days",jd+(jd===1?" day":" days"),Math.min(1,jd/40)]];
+ $('#goals').innerHTML=G.map(g=>`<div class="goal"><div class="gt"><span>${g[0]}</span><span class="mut">${g[1]}</span></div><div class="gbar"><i style="width:${g[2]*100}%"></i></div></div>`).join('');
+ $('#bak').value=JSON.stringify(S);{let lb=null;try{lb=localStorage.getItem('r66:lastBak')}catch(e){}$('#bakInfo').textContent=lb?'Last backup file: '+nice(lb):'No backup file saved yet.';if(lb&&diff(lb,today())>=7||!lb&&dayNum(today())>=7)note('It\'s been a while. Save a backup file in Settings.')}$('#sDate').value=S.profile.start;$('#sBase').value=S.profile.base||'mid';
+}
+function renderAll(){renderHeader();renderToday();renderFocus();renderJournal();renderProgress()}
+
+/* modals */
+function openM(id){$('#'+id).classList.add('open')}function closeM(id){$('#'+id).classList.remove('open')}
+function openSetup(){$('#uDate').value=today();openM('mSetup')}
+$('#uGo').addEventListener('click',()=>{const s=$('#uDate').value||today();S.profile={start:s,base:$('#uBase').value,slips:[]};save('profile');closeM('mSetup');renderAll()});
+
+$('#tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=today(),o=day(d);
+ if(b.dataset.k){const k=b.dataset.k;o.t[k]=!o.t[k];if(k==='focus'&&o.t[k]&&(S.profile.slips||[]).includes(d)){/* slipped earlier today: keep counter honest */}}
+ else if(b.dataset.f!=null){const i=+b.dataset.f;o.f[i]=!o.f[i]}
+ save(d);renderAll()});
+
+let jt;$('#jText').addEventListener('input',e=>{const d=today();day(d).j=e.target.value;renderJournal();clearTimeout(jt);jt=setTimeout(()=>{save(d);renderHeader();renderToday();renderProgress()},600)});
+
+/* ride it out */
+const STEPS=["Notice it. Where do you feel the urge in your body?","Name it: “I'm having an urge. It's just a feeling.”","Breathe slowly. In for 4, out for 6.","Watch it like a wave. It rises, peaks, then falls.","Pick your next move: walk, shower, call someone, change room."];
+let rt=null,rs=0;
+function rideTick(){rs++;const left=120-rs;$('#rTime').textContent=Math.floor(left/60)+':'+pad(left%60);$('#ring').style.setProperty('--p',(rs/120*100)+'%');$('#rStep').textContent=STEPS[Math.min(4,Math.floor(rs/24))];
+ if(left<=0){clearInterval(rt);rt=null;$('#rStep').textContent='Two minutes done. How are you doing?';$('#rEnd').style.display='flex';$('#rMid').style.display='none'}}
+$('#rideBtn').addEventListener('click',()=>{rs=-1;$('#rEnd').style.display='none';$('#rMid').style.display='flex';openM('mRide');rideTick();clearInterval(rt);rt=setInterval(rideTick,1000)});
+$('#rStop').addEventListener('click',()=>{clearInterval(rt);rt=null;closeM('mRide')});
+$('#rNo').addEventListener('click',()=>closeM('mRide'));
+$('#rYes').addEventListener('click',()=>{closeM('mRide');openUrge(true)});
+
+/* urge log */
+let trig='',fromSlip=false;
+$('#trigs').innerHTML=TRIGS.map(t=>`<button class="chip" data-t="${t}">${t}</button>`).join('');
+$('#trigs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;trig=b.dataset.t;for(const c of $('#trigs').children)c.classList.toggle('on',c===b)});
+function openUrge(rode,slip){trig='';fromSlip=!!slip;for(const c of $('#trigs').children)c.classList.remove('on');$('#uInst').value='';$('#uRode').checked=!!rode;$('#uRode').parentElement.style.display=slip?'none':'flex';openM('mUrge')}
+$('#urgeBtn').addEventListener('click',()=>openUrge(true));
+$('#uCancel').addEventListener('click',()=>closeM('mUrge'));
+$('#uSave').addEventListener('click',()=>{const d=today(),o=day(d),n=new Date();o.u.push({time:pad(n.getHours())+':'+pad(n.getMinutes()),trig:trig||'Other',inst:$('#uInst').value.slice(0,200),rode:fromSlip?false:$('#uRode').checked});save(d);closeM('mUrge');renderAll()});
+
+/* slip */
+$('#slipBtn').addEventListener('click',()=>openM('mSlip'));
+$('#slipNo').addEventListener('click',()=>closeM('mSlip'));
+$('#slipYes').addEventListener('click',()=>{const d=today();S.profile.slips=[...new Set([...(S.profile.slips||[]),d])];day(d).t.focus=false;save('profile');save(d);closeM('mSlip');renderAll();openUrge(false,true)});
+
+/* settings + backup */
+$('#sSave').addEventListener('click',()=>{if(!S.profile)return;S.profile.start=$('#sDate').value||S.profile.start;S.profile.base=$('#sBase').value;save('profile');renderAll();$('#sSave').textContent='Saved';setTimeout(()=>$('#sSave').textContent='Save settings',1500)});
+$('#copyBak').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('#copyBak').textContent='Copied'}catch(e){$('#bak').select();$('#copyBak').textContent='Select and copy the text above'}setTimeout(()=>$('#copyBak').textContent='Copy backup',2000)});
+function bakName(){return 'reset66-backup-'+today()+'.json'}
+$('#dlBak').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=bakName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);try{localStorage.setItem('r66:lastBak',today())}catch(e){};renderProgress()});
+$('#restFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('#rest').value=await f.text();$('#restBtn').click();e.target.value=''});
+let pending=null;
+$('#restBtn').addEventListener('click',()=>{try{const r=JSON.parse($('#rest').value);if(!r||!r.profile||!r.days)throw 0;pending=r;openM('mConfirm')}catch(e){$('#restBtn').textContent="That doesn't look like a backup";setTimeout(()=>$('#restBtn').textContent='Restore',2000)}});
+$('#cNo').addEventListener('click',()=>{pending=null;closeM('mConfirm')});
+$('#cYes').addEventListener('click',()=>{if(!pending)return;S={profile:pending.profile,days:pending.days};save('profile');for(const d of Object.keys(S.days))save(d);pending=null;$('#rest').value='';closeM('mConfirm');renderAll()});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const m of document.querySelectorAll('.modal.open'))if(m.id!=='mSetup'&&m.id!=='mLogin'){if(m.id==='mRide'){clearInterval(rt);rt=null}m.classList.remove('open')}}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started)renderAll()});
+setInterval(()=>{if(started)renderHeader()},60000);
+
+renderAll();
+init();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
